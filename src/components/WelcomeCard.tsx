@@ -55,7 +55,7 @@ const WelcomeCard = ({ title, image, alt, icon }: WelcomeCardType) => {
           <figure className="absolute bottom-0 right-0 w-20 h-20 after:content-[''] after:absolute after:inset-0 after:bg-active-nav"></figure>
         </Card>
       </div>
-      <div className="flex justify-center mmd:hidden">
+      <div className="flex justify-center mb-10 md:hidden">
         <Button
           variant="formButton"
           onClick={() => setOpen(!open)}
