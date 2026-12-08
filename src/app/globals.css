@@ -1,26 +1,186 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+
+  --color-pink-200: oklch(65.3% 0.242 9.3);
+  --color-pink-100: oklch(64.2% 0.237 5.4);
+  --color-pink-300: oklch(53.2% 0.197 9.4);
+  --color-purple: oklch(55.9% 0.235 329.1);
+  --color-white: oklch(100% 0 0);
+  --color-black: oklch(0% 0 0);
+  --color-grey-100: oklch(82% 0 0);
+  --color-grey-200: oklch(64.3% 0 0);
+
+  
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --space-11: 10rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@theme {
+ 
+  --color-active-nav: var(--color-pink-200);
+  --color-primary-text: var(--color-grey-100);
+  --color-secondary-text: var(--color-white);
+  --color-tertiary-text: var(--color-grey-200);
+  --color-accent: var(--color-pink-100);
+  --color-background: var(--color-black);
+  --color-btn-gradient-start: var(--color-pink-100);
+  --color-btn-gradient-end: var(--color-purple);
+  --color-btn-stroke: var(--color-white);
+  --color-event-information: var(--color-pink-300);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+ 
+  --space-inline-tight: var(--space-2);
+  --space-s: var(--space-3);
+  --space-m: var(--space-5);
+  --space-card-padding: var(--space-5);
+  --space-button-padding-block: var(--space-3);
+  --space-button-padding-inline: var(--space-6);
+  --space-section: var(--space-9);
+  --space-gutter: var(--space-5);
+
+  
+  --text-size-xs: 0.9rem;
+  --text-size-s: 1rem;
+  --text-size-m: 1.5rem;
+  --text-size-l: 2rem;
+  --text-size-xl: 2.5rem;
+  --text-size-xxl: 2.8rem;
+  --text-size-xxxl: 3rem;
+
+  --text-ultra-light: 200;
+  --text-light: 300;
+  --text-medium: 400;
+  --text-semibold: 500;
+  --text-bold: 700;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(1rem, 1fr) [content] minmax(0, 1200px)
+    minmax(1rem, 1fr) [full-end];
+
+  header,
+  footer,
+  main,
+  section,
+  figure,
+  form {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: full;
+    > :not(&) {
+      grid-column: content;
+    }
+  }
+}
+
+/* AI hjalp med at finde de rette vikler efter at have siddet med det i noget tid */
+figure::before {
+  clip-path: polygon(100% 0, 0 100%, 0 0);
+}
+
+figure::after {
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+}
+
+.full-bleed > * {
+  grid-column: full;
+}
+
+.swipe-text {
+  text-box: trim-start cap alphabetic;
+}
+
+.desktop-nav a[aria-current="page"] {
+  anchor-name: --nav-line;
+}
+
+/* AI hjalp med hvordan jeg både satte hover og focus-visible på */
+.desktop-nav:has(a:is(:hover, :focus-visible)) a[aria-current="page"]:not(:hover, :focus-visible) {
+  anchor-name: none;
+}
+
+.desktop-nav a:is(:hover, :focus-visible) {
+  anchor-name: --nav-line;
+}
+
+.desktop-nav:has(a:is(:hover, :focus-visible))::before {
+  transition-delay: 0ms;
+}
+
+/* AI hjalp med debugging af transition og forslog at dele den op i de 4 properies */
+.desktop-nav::before {
+  position-anchor: --nav-line;
+  left: anchor(left);
+  width: anchor-size(width);
+  top: calc(anchor(bottom) + 0.5em);
+  transition-property: left, width;
+  transition-timing-function: ease-out;
+  transition-duration: 300ms;
+  transition-delay: 200ms;
+}
+
+.music-player {
+  .rhap_container {
+    background-color: var(--color-background);
+    box-shadow: none;
+    line-height: 2;
+    padding: 1em 3em;
+  }
+
+  .rhap_header {
+    color: var(--color-secondary-text);
+    font-size: var(--text-size-m);
+    text-transform: uppercase;
+    font-weight: var(--text-semibold);
+  }
+
+  .rhap_progress-bar-show-download {
+    background-color: var(--color-secondary-text);
+  }
+
+  .rhap_progress-filled {
+    background-color: var(--color-active-nav);
+  }
+
+  .rhap_download-progress {
+    background-color: var(--color-event-information);
+  }
+
+  .rhap_progress-indicator {
+    background: var(--color-secondary-text);
+  }
+
+  .rhap_volume-bar {
+    background: var(--color-active-nav);
+  }
+
+  .rhap_volume-indicator {
+    background: var(--color-secondary-text);
+  }
+
+  .rhap_volume-controls {
+    color: var(--color-secondary-text);
+  }
+
+  .rhap_button-clear {
+    color: var(--color-secondary-text);
+  }
+
+  .rhap_time {
+    color: var(--color-secondary-text);
+  }
 }
