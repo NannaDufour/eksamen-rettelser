@@ -65,7 +65,10 @@ const EventCommentSection = ({
 
       <form onSubmit={handleSubmit(onSubmit)}>
         <div className="flex flex-col md:flex-row gap-5">
-          <div className="flex flex-col flex-1">
+          <div className="flex flex-col flex-1 gap-2">
+            <label className="text-secondary-text" htmlFor="name">
+              NAME
+            </label>
             <FormInput
               {...register("name")}
               type="text"
@@ -76,7 +79,10 @@ const EventCommentSection = ({
             )}
           </div>
 
-          <div className="flex flex-col flex-1">
+          <div className="flex flex-col flex-1 gap-2">
+            <label className="text-secondary-text" htmlFor="email">
+              E-MAIL
+            </label>
             <FormInput
               {...register("email")}
               type="email"
@@ -87,19 +93,24 @@ const EventCommentSection = ({
             )}
           </div>
         </div>
-        <FormTextArea {...register("content")} placeholder="Your comment" />
-        {errors.content && (
-          <div className="text-red-500">{errors.content.message}</div>
-        )}
-        <Button
-          disabled={isSubmitting}
-          variant="formButton"
-          size="formButton"
-          type="submit"
-        >
-          {isSubmitting ? "Sending.." : "SEND"}
-        </Button>
-        {serverMessage && <p className="text-white mt-3">{serverMessage}</p>}
+        <div className="flex flex-col gap-2 mt-5">
+          <label className="text-secondary-text" htmlFor="comment">
+            COMMENT
+          </label>
+          <FormTextArea {...register("content")} placeholder="Your comment" />
+          {errors.content && (
+            <div className="text-red-500">{errors.content.message}</div>
+          )}
+          <Button
+            disabled={isSubmitting}
+            variant="formButton"
+            size="formButton"
+            type="submit"
+          >
+            {isSubmitting ? "Sending.." : "SEND"}
+          </Button>
+          {serverMessage && <p className="text-white mt-3">{serverMessage}</p>}
+        </div>
       </form>
     </section>
   );

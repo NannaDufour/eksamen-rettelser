@@ -8,9 +8,13 @@ const BookATableForm = ({ events, register, errors }: ValidationType) => {
   return (
     <div>
       <div className="md:grid md:grid-cols-2 flex flex-col gap-5">
-        <div className="flex flex-col">
+        <div className="flex flex-col gap-2">
+          <label className="block text-secondary-text" htmlFor="name">
+            NAME
+          </label>
           <FormInput
             {...register("name")}
+            id="name"
             type="text"
             placeholder="Your Name"
           />
@@ -18,9 +22,13 @@ const BookATableForm = ({ events, register, errors }: ValidationType) => {
             <p className="text-red-500 text-sm mt-1">{errors.name.message}</p>
           )}
         </div>
-        <div className="flex flex-col">
+        <div className="flex flex-col gap-2">
+          <label className="block text-secondary-text" htmlFor="email">
+            E-MAIL
+          </label>
           <FormInput
             {...register("email")}
+            id="email"
             type="email"
             placeholder="Your Email"
           />
@@ -28,10 +36,14 @@ const BookATableForm = ({ events, register, errors }: ValidationType) => {
             <div className="text-red-500">{errors.email.message}</div>
           )}
         </div>
-        <div className="flex flex-col">
+        <div className="flex flex-col gap-2">
           {" "}
+          <label className="block text-secondary-text" htmlFor="tablenumber">
+            TABLE NUMBER
+          </label>
           <FormInput
             {...register("tablenumber", { valueAsNumber: true })}
+            id="tablenumber"
             type="number"
             placeholder="Table Number"
             readOnly
@@ -40,9 +52,13 @@ const BookATableForm = ({ events, register, errors }: ValidationType) => {
             <div className="text-red-500">{errors.tablenumber.message}</div>
           )}
         </div>
-        <div className="flex flex-col">
+        <div className="flex flex-col gap-2">
+          <label className="block text-secondary-text" htmlFor="guests">
+            GUESTS
+          </label>
           <FormInput
             {...register("guests", { valueAsNumber: true })}
+            id="guests"
             type="number"
             placeholder="Number of Guest"
           />
@@ -50,8 +66,12 @@ const BookATableForm = ({ events, register, errors }: ValidationType) => {
             <div className="text-red-500">{errors.guests.message}</div>
           )}
         </div>
-        <div className="flex flex-col">
+        <div className="flex flex-col gap-2">
+          <label className="block text-secondary-text" htmlFor="eventId">
+            EVENT
+          </label>
           <EventSelect
+            id="eventId"
             events={events}
             {...register("eventId", { valueAsNumber: true })}
           />
@@ -59,9 +79,13 @@ const BookATableForm = ({ events, register, errors }: ValidationType) => {
             <div className="text-red-500">{errors.eventId.message}</div>
           )}
         </div>
-        <div className="flex flex-col">
+        <div className="flex flex-col gap-2">
+          <label className="block text-secondary-text" htmlFor="phone">
+            PHONE NUMBER
+          </label>
           <FormInput
             {...register("phone")}
+            id="phone"
             type="tel"
             placeholder="Your Contact Number"
           />
@@ -70,10 +94,19 @@ const BookATableForm = ({ events, register, errors }: ValidationType) => {
           )}
         </div>
       </div>
-      <FormTextArea {...register("content")} placeholder="Your Comment" />
-      {errors.content && (
-        <div className="text-red-500">{errors.content.message}</div>
-      )}
+      <div className="flex flex-col gap-2 mt-4">
+        <label className="block text-secondary-text" htmlFor="content">
+          COMMENT
+        </label>
+        <FormTextArea
+          id="content"
+          {...register("content")}
+          placeholder="Your Comment"
+        />
+        {errors.content && (
+          <div className="text-red-500">{errors.content.message}</div>
+        )}
+      </div>
     </div>
   );
 };

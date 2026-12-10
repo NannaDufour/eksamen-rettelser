@@ -97,6 +97,7 @@ export interface FooterInfoType {
 }
 
 export interface InputType {
+  id?: string;
   type: string;
   name?: string;
   placeholder: string;
@@ -108,6 +109,7 @@ export interface InputType {
 }
 
 export interface TextAreaType {
+  id?: string;
   name: string;
   placeholder: string;
   ref?: Ref<HTMLTextAreaElement>;
