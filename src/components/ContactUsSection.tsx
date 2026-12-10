@@ -40,17 +40,62 @@ const ContactUsSection = () => {
       <form onSubmit={handleSubmit(onSubmit)}>
         <div className="w-full md:w-1/2 flex flex-col place-self-center mt-15 mb-15">
           <div className="flex flex-col gap-5">
-            <FormInput {...register("name")} type="text" placeholder="Your Name" />
-            {errors.name && <div className="text-red-500">{errors.name.message}</div>}
-            <FormInput {...register("email")} type="email" placeholder="Your Email" />
-            {errors.email && <div className="text-red-500">{errors.email.message}</div>}
+            <div className="flex flex-col gap-2">
+              <label htmlFor="name" className="text-secondary-text">
+                NAME
+              </label>
+              <FormInput
+                {...register("name")}
+                id="name"
+                type="text"
+                placeholder="Your Name"
+              />
+              {errors.name && (
+                <p className="text-red-500 text-sm">{errors.name.message}</p>
+              )}
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <label htmlFor="email" className="text-secondary-text">
+                E-MAIL
+              </label>
+              <FormInput
+                {...register("email")}
+                id="email"
+                type="email"
+                placeholder="Your Email"
+              />
+              {errors.email && (
+                <p className="text-red-500 text-sm">{errors.email.message}</p>
+              )}
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <label htmlFor="content" className="text-secondary-text">
+                YOUR COMMENT
+              </label>
+              <FormTextArea
+                {...register("content")}
+                id="content"
+                placeholder="Your Comment"
+              />
+              {errors.content && (
+                <p className="text-red-500 text-sm">{errors.content.message}</p>
+              )}
+
+              <Button
+                disabled={isSubmitting}
+                variant="formButton"
+                size="formButton"
+                type="submit"
+              >
+                {isSubmitting ? "Sending.." : "SEND"}
+              </Button>
+              {serverMessage && (
+                <p className="text-white mt-3">{serverMessage}</p>
+              )}
+            </div>
           </div>
-          <FormTextArea {...register("content")} placeholder="Your Comment" />
-          {errors.content && <div className="text-red-500">{errors.content.message}</div>}
-          <Button disabled={isSubmitting} variant="formButton" size="formButton" type="submit">
-            {isSubmitting ? "Sending.." : "SEND"}
-          </Button>
-          {serverMessage && <p className="text-white mt-3">{serverMessage}</p>}
         </div>
       </form>
     </section>
