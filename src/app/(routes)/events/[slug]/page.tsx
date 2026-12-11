@@ -27,7 +27,7 @@ export default async function SlugEvent({ params }: { params: Promise<{ slug: st
       <SubpageHero title={event.title} />
       <section className="bg-[url(/bg/pattern_bg.jpg)]">
         <EventDetail event={event} />
-        <EventComment eventId={event.id} comments={comments} />
+        <EventComment eventId={event.id} comments={eventComments} />
       </section>
     </>
   );
