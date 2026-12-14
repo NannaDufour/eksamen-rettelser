@@ -34,10 +34,12 @@ const TableOverview = ({ hasEvent, bookedTables }: TableOverviewType) => {
 
   return (
     <section className="py-15">
-      <div className="md:hidden flex gap-5">
-        <MdOutlineSwipe className="text-secondary-text" />
-        <p className="text-secondary-text pb-5 swipe-text">Swipe to see all tables</p>
-      </div>
+      {hasEvent && (
+        <div className="md:hidden flex gap-5">
+          <MdOutlineSwipe className="text-secondary-text" />
+          <p className="text-secondary-text pb-5 swipe-text">Swipe to see all tables</p>
+        </div>
+      )}
       <div className="grid">
         <div className="col-start-1 row-start-1 max-md:min-w-0 max-md:overflow-x-scroll max-md:snap-x max-md:snap-mandatory">
           {/* fik hjælp af AI til jeg skulle bruge fieldset for ikke at sætte disabled på alle radioknapper */}
@@ -57,7 +59,7 @@ const TableOverview = ({ hasEvent, bookedTables }: TableOverviewType) => {
             </div>
           </fieldset>
         </div>
-        {!hasEvent && <div className="col-start-1 row-start-1 bg-background/60 w-full h-full text-secondary-text z-10 text-size-xl grid place-items-center">Choose a night to see available tables</div>}
+        {!hasEvent && <div className="col-start-1 row-start-1 bg-background/60 w-full h-full text-secondary-text z-10 md:text-size-xl text-size-l grid md:place-items-center">Choose a night to see available tables</div>}
       </div>
     </section>
   );
