@@ -1,6 +1,8 @@
 export const getEvents = async () => {
   try {
-    const response = await fetch("https://night-club-api-eksamen.onrender.com/events");
+    const response = await fetch(
+      "https://night-club-api-eksamen.onrender.com/events",
+    );
     if (!response.ok) {
       throw new Error("Event data not found");
     }
@@ -14,7 +16,9 @@ export const getEvents = async () => {
 
 export const getComments = async () => {
   try {
-    const response = await fetch("https://night-club-api-eksamen.onrender.com/comments");
+    const response = await fetch(
+      "https://night-club-api-eksamen.onrender.com/comments",
+    );
     if (!response.ok) {
       throw new Error("Comments data not found");
     }
@@ -28,7 +32,9 @@ export const getComments = async () => {
 
 export const getGallery = async () => {
   try {
-    const response = await fetch("https://night-club-api-eksamen.onrender.com/gallery");
+    const response = await fetch(
+      "https://night-club-api-eksamen.onrender.com/gallery",
+    );
     if (!response.ok) {
       throw new Error("Gallery data not found");
     }
